@@ -215,6 +215,7 @@ h1 .grad{background:linear-gradient(100deg,#ffb066,var(--or) 55%,#ff6a00);
 .lb-head span:nth-child(1){text-align:center}
 .lb-head span:nth-child(3),.lb-head span:nth-child(4){text-align:left}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+body.in-quiz .foot{display:none}
 
 </style>
 </head>
@@ -623,7 +624,8 @@ function show(v){
     var el=$("#v-"+k); if(el) el.classList.toggle("hide",k!==v);
   });
   $$(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===v)});
-  current=v; window.scrollTo({top:0,behavior:"smooth"});
+  current=v; document.body.classList.toggle("in-quiz",v==="quiz");
+  window.scrollTo({top:0,behavior:"smooth"});
   if(v==="board") renderBoard();
   if(v==="hall") renderHall();
   if(v==="home") renderHome();
